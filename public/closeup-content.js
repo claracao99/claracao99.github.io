@@ -24,21 +24,21 @@ export const PROJECTS = [
     figure: ['+23%', 'riders opening past trips'],
     sections: [
       { label: 'Problem', text: [
-        'For riders, finding a past ride was harder than it needed to be. The old Rides tab was split in two, Past and Upcoming, and if you had a ride scheduled, Upcoming opened first: one ride and a lot of empty space. Every car ride had a little rebook icon, but it wasn’t clear what it did, and hardly anyone used it. The name didn’t fit either. “Rides” held orders from every service, including scooters and car rental, and one day it might hold Bolt Food orders too. On top of that, it all looked uninspiring. The tab needed a fresh look and better usability.',
+        'For riders, finding a past ride was harder than it needed to be. The old Rides tab was split into Past and Upcoming, and if you had a ride scheduled, Upcoming opened first: one ride and a lot of empty space. Every car ride had a little rebook icon, but it wasn’t clear what it did, and hardly anyone used it. On top of that, it all looked uninspiring. The tab needed a fresh look and better usability.',
       ] },
       { compare: { before: M + 'activity-rides-before.webp', after: M + 'activity-rides-after.webp', caption: 'The old Rides tab, and the new Activity tab' } },
       { compare: { before: M + 'activity-upcoming-before.webp', after: M + 'activity-upcoming-after.webp', caption: 'Upcoming rides before vs after' } },
       { label: 'Research', text: [
         'I ran usability testing on the first concepts, and it changed what I thought the page was for. Riders weren’t there to rebook. They came to check what they’d spent, and business users came to find rides for their expense reports.',
-        'When people did want a past ride again, they typed it into “Where to?”. Analytics agreed: under 1% of rides came from rebook. So I designed the tab for finding things, not rebooking them.',
+        'When people did want a past ride again, they typed it into the search bar on Home. Analytics agreed: under 1% of rides came from rebook. So I removed the rebook button from the list of the past rides.',
       ] },
       { row: [
         { src: M + 'activity-rebook-finding.webp', alt: 'Finding: riders went to “Where to?”, not Activity, to rebook', w: 2334, h: 2355 },
         { src: M + 'activity-filter-easy-to-miss.webp', alt: 'Everyone missed the filter at first', w: 2334, h: 1380 },
       ] },
       { label: 'Design', text: [
-        'The latest ride sits at the top in a bigger card, with a map. The most recent ride is the one people care about most: it’s the one you just paid for, and the one you might want to rate. It’s also the only row with buttons. Moving the actions onto one card made room for Add rating next to Rebook, and kept the rest of the list easy to scan for prices. The card now gets more use than every other row put together: 15.1% of visits against 11.3%.',
-        'Research showed people find a past ride by date, then check the address, so I built the filter around how they search: service, profile, who rode, and dates. A group only shows up if it has more than one option.',
+        'I designed a featured card that shows the most recent ride with a map preview and buttons to rate and rebook. This most recent ride is the one riders care about the most, so I surfaced actions on the card to make it easy to reach user goals. For the rest of the rides, I kept the list minimal without the buttons, so the prices and trip details are easy to scan, which is what most people came to the Activity tab for.',
+        'I created a filter that categorises the rides by service, profile, rider, and dates to encompass our increasing diversity of orders presented in the Activity tab and make it usable to find an order in a long list of history.',
       ] },
       // The pieces, each on its own: the featured card (its buttons press),
       // the filter sheet (live), and list rows in different states, annotated.
@@ -55,24 +55,24 @@ export const PROJECTS = [
         ] },
       } },
       { text: [ // more of Design, introducing the states board
-        'Dealing with numerous states of the activity was the most challenging part of the design. Every kind of order brings its own past, ongoing and upcoming states. A ride, a scooter and a rental each show different statuses and actions, and on top of those sit cancelled and scheduled rides, family members’ rides, a scheduled ride in another timezone, etc.',
+        'Dealing with numerous states of the activity was the most challenging part of the design. Every kind of order brings its own past, ongoing and upcoming states. A ride, a scooter and a rental each have their own statuses and actions, and on top of those, we have cancelled rides, family members’ rides, a scheduled ride in another timezone, etc.',
       ] },
       { media: { src: M + 'activity-states.jpg', alt: 'Every state of Activity, mapped in Figma', ratio: '4355 / 2332', bleed: true } },
       { label: 'Shipped', text: [
         'Activity raised the quality bar of the app, both visually and functionally.',
       ], list: [
-        'One feed for ongoing, upcoming and past rides, ordered by what matters now',
+        'One feed for ongoing, upcoming and past rides, ordered by what is most relevant now',
         'Easy-to-read prices, work tags and month headings',
         'Filters for service, profile and date',
         'Rebook off the list, onto a featured card only for the latest ride',
         'Backend-driven, so the tab can change without an app release',
       ] },
       { label: 'Results', text: [
-        'A two-week global A/B test came back clean: orders, GMV and cancellations held flat. Riders opened past trips 23% more often (23.2% of visits, up from 18.8%), and the featured card drew more taps than every other row combined. Activity rolled out to all riders in August 2026.',
+        'A two-week global A/B test came back clean: orders, GMV and cancellations held flat. Riders opened past trips 23% more often (23.2% of visits, up from 18.8%). The featured card got more use than every other row put together: 15.1% of visits against 11.3%. Activity rolled out to all riders in August 2026.',
       ] },
       { label: 'Learnings', text: [
-        'Activity took eight months, from the first concept in December 2025 to the roll-out in August 2026. It touched every service, so a lot of that time went into aligning stakeholders and making sure needs of different functions were met.',
-        'It taught me to be systematic: break a big project into sequences, and map every state before building on top of it. It also taught me stakeholder management. Talking to every stakeholder early, and keeping them in the loop, is what kept Activity moving.',
+        'Activity was a design-initiated quality improvement project. It took eight months, from the first concept to the roll-out. It touched every service we offer at Bolt, and it’s my first major piece of work there, which I’m very proud to have delivered.',
+        'It taught me to be a systematic designer: breaking a big project into sequences, and mapping every state before building on top of it. I learned about stakeholder management: talking to every stakeholder early, and keeping them in the loop, is what kept Activity moving.',
       ] },
     ],
   },
