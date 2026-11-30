@@ -95,7 +95,7 @@ export const PROJECTS = [
     ground: 'sage',
     title: 'Search bar',
     tagline: 'A visual revamp',
-    summary: 'Two address fields, one trip. I joined pickup and destination into a single connected route.',
+    summary: 'A visually refreshed address search bar, seen by 9 million riders a day.',
     role: 'Lead designer, Bolt, 2026',
     clip: 'assets/closeup/search-bar',
     facts: [['Role', 'Lead designer'], ['Company', 'Bolt'], ['When', 'Jul – Sep 2026']],
