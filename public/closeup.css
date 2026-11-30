@@ -1606,7 +1606,7 @@ body[data-nav-hidden] .bar {
   justify-self: start;
 }
 
-.cp__compare .cmp img {
+.cp__compare .cmp > img {
   width: min(100%, 230px);
   height: auto;
   object-fit: contain;
@@ -1819,19 +1819,61 @@ body[data-nav-hidden] .bar {
   background: #efefef;
 }
 
-/* The dark page shows the same screens in the dark phone. */
-.cp__compare .cmp img.cmp--dark,
-:root[data-theme='dark'] .cp__compare .cmp img:not(.cmp--dark) {
+/* The dark page shows the same screens in the dark phone. Only the cell's
+   own images: a live phone inside it swaps its device below. */
+.cp__compare .cmp > img.cmp--dark,
+:root[data-theme='dark'] .cp__compare .cmp > img:not(.cmp--dark) {
   display: none;
 }
 
-:root[data-theme='dark'] .cp__compare .cmp img.cmp--dark {
+:root[data-theme='dark'] .cp__compare .cmp > img.cmp--dark {
+  display: block;
+}
+
+/* A live phone in a set: silver on the light page, black on the dark one
+   (`.cp .frame img` would otherwise show both devices). */
+.cp__compare .set__phone img.device--dark,
+:root[data-theme='dark'] .cp__compare .set__phone img.device:not(.device--dark) {
+  display: none;
+}
+
+:root[data-theme='dark'] .cp__compare .set__phone img.device--dark {
   display: block;
 }
 
 
 .cp__compare .cmp + .cmp span {
   color: rgb(255 255 255 / 0.85);
+}
+
+/* Phones as equals (states, or Bolt against Uber): all on the figure grey,
+   none picked out. Only before and after split the ground. */
+.cp__compare.is-one .frame {
+  grid-template-columns: 1fr;
+}
+
+.cp__compare.is-set .cmp + .cmp,
+:root[data-theme='dark'] .cp__compare.is-set .cmp + .cmp {
+  background: none;
+}
+
+/* A live phone in a set: the same width as the framed images beside it. */
+.cp__compare .cmp .set__phone {
+  justify-self: center;
+  position: relative;
+  width: min(230px, 100%);
+  height: auto;
+  aspect-ratio: 1462 / 3000;
+}
+
+/* No shadow, like the framed images it sits beside. */
+.cp__compare .set__phone img.device {
+  filter: none;
+}
+
+.cp__compare.is-set .cmp + .cmp span,
+:root[data-theme='dark'] .cp__compare.is-set .cmp + .cmp span {
+  color: var(--grey);
 }
 
 :root[data-theme='dark'] .cp__compare .cmp + .cmp span {

@@ -453,6 +453,16 @@ function caseHTML(p, i) {
         `<div class="cmp"><span class="g">${k}</span><img src="${src}" alt="${k}: ${s.compare.caption}" loading="lazy"><img class="cmp--dark" src="${src.replace(/\.webp$/, '-dark.webp')}" alt="${k}: ${s.compare.caption}" loading="lazy"></div>`).join('')}</div>
       <figcaption>${s.compare.caption}</figcaption>
     </figure>`;
+    // Labelled phones on the figure grey, as equals (no before and after):
+    // states side by side, or one on its own.
+    if (s.phones) return `<figure class="cp__media cp__compare is-single is-set${s.phones.items.length === 1 ? ' is-one' : ''}">
+      <div class="frame">${s.phones.items.map(([label, src]) => typeof src === 'string'
+        // a framed phone image, with its -dark twin
+        ? `<div class="cmp"><span class="g">${label}</span><img src="${src}" alt="${label}" loading="lazy"><img class="cmp--dark" src="${src.replace(/\.webp$/, '-dark.webp')}" alt="${label}" loading="lazy"></div>`
+        // a screen in the live phone: { clip } plays on a loop, { clip, still } is its .jpg
+        : `<div class="cmp"><span class="g">${label}</span><span class="phone set__phone" role="img" aria-label="${label}">${phoneHTML(src.clip, { autoplay: !src.still, still: !!src.still })}</span></div>`).join('')}</div>
+      <figcaption>${s.phones.caption}</figcaption>
+    </figure>`;
     // A row of screenshots at one height, as wide as the other media: each
     // takes width in proportion to its shape.
     if (s.row) return `<figure class="cp__media cp__row-media">${s.row.map((m) =>
