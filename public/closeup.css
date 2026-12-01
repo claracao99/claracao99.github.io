@@ -1348,6 +1348,13 @@ body[data-nav-hidden] .bar {
   margin-top: 1em;
 }
 
+.cp__sub {
+  margin: 0 0 0.5em;
+  font: inherit;
+  font-weight: 500;
+  color: var(--ink);
+}
+
 .cp__text ol {
   list-style: none;
   counter-reset: item;
@@ -2205,6 +2212,191 @@ body[data-nav-hidden] .bar {
 }
 
 
+/* A phone with notes either side (Benchmarking): a hairline from a dot on
+   the screen out past the phone's edge to the words, the list's notes again. */
+.cp__an .frame {
+  display: grid;
+  justify-items: center;
+  padding: 40px;
+}
+
+.an__phone {
+  --w: 280px;
+  --gap: 24px;
+  position: relative;
+  width: var(--w);
+  aspect-ratio: 1462 / 3000;
+}
+
+.cp .an__phone img {
+  height: auto;
+}
+
+.cp .an__phone img.an--dark,
+:root[data-theme='dark'] .cp .an__phone img:not(.an--dark) {
+  display: none;
+}
+
+:root[data-theme='dark'] .cp .an__phone img.an--dark {
+  display: block;
+}
+
+.an__note {
+  position: absolute;
+  top: calc(var(--y) * 100%);
+  height: 1px;
+  background: #b5b5b5;
+}
+
+.an__note.is-r {
+  left: calc(var(--x) * 100%);
+  width: calc((1 - var(--x)) * var(--w) + var(--gap));
+}
+
+.an__note.is-l {
+  right: calc((1 - var(--x)) * 100%);
+  width: calc(var(--x) * var(--w) + var(--gap));
+}
+
+.an__note::before {
+  content: '';
+  position: absolute;
+  top: -3px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #191f1c;
+  box-shadow: 0 0 0 2px #fff;
+}
+
+.an__note.is-r::before {
+  left: -3px;
+}
+
+.an__note.is-l::before {
+  right: -3px;
+}
+
+.an__note > span {
+  position: absolute;
+  top: -10px;
+  width: 240px;
+  color: var(--grey);
+  line-height: 20px;
+}
+
+.an__note.is-r > span {
+  left: calc(100% + 10px);
+}
+
+.an__note.is-l > span {
+  right: calc(100% + 10px);
+  text-align: right;
+}
+
+/* the words sit above the line, its last line level with it */
+.an__note.is-up > span {
+  top: auto;
+  bottom: -10px;
+}
+
+/* a bent line: down from the dot, a rounded corner, then out to the words,
+   whose first line sits level with the run */
+.an__note.is-drop {
+  height: calc(var(--dy) * 100%);
+  background: none;
+  border-bottom: 1px solid #b5b5b5;
+  border-bottom-left-radius: 10px;
+  border-left: 1px solid #b5b5b5;
+}
+
+.an__note.is-drop::before {
+  left: -4px;
+}
+
+.an__note.is-drop > span {
+  top: calc(100% - 10px);
+}
+
+.an__legend {
+  display: none;
+}
+
+@media (max-width: 960px) {
+  .cp__an .frame {
+    padding: 24px 16px;
+    gap: 24px;
+  }
+
+  .an__phone {
+    --w: min(240px, 100%);
+  }
+
+  /* no room for lines: the dot becomes a number, the words a legend */
+  .an__note {
+    width: 0 !important;
+    background: none;
+  }
+
+  .an__note.is-drop {
+    height: 1px;
+    border: 0;
+  }
+
+  .an__note > span {
+    display: none;
+  }
+
+  .an__note::before,
+  .an__legend li::before {
+    content: attr(data-n);
+    right: auto !important;
+    top: -8px;
+    width: 16px;
+    height: 16px;
+    display: grid;
+    place-items: center;
+    color: #fff;
+    font-size: 10px;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* the number beside the element, on the side its note would go */
+  .an__note.is-l::before {
+    left: -18px;
+  }
+
+  .an__note.is-r::before {
+    left: 2px;
+  }
+
+  .an__legend {
+    display: grid;
+    gap: 8px;
+    width: min(320px, 100%);
+    list-style: none;
+    counter-reset: note;
+    color: var(--grey);
+  }
+
+  .an__legend li {
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+    counter-increment: note;
+  }
+
+  .an__legend li::before {
+    content: counter(note);
+    position: static;
+    flex: none;
+    border-radius: 50%;
+    background: #191f1c;
+    transform: translateY(3px);
+  }
+}
+
 /* Phones: the words a little tighter, so the phone sits nearer the middle. */
 @media (max-width: 960px) {
   .work .b-title {
@@ -2257,6 +2449,85 @@ body[data-nav-hidden] .bar {
 
 @media (max-width: 960px) {
   .cp__stats .frame {
+    padding: 20px 16px 24px;
+  }
+}
+
+/* Paired bars: airport in ink, everywhere else in a quiet grey. Values sit
+   at the bar's end in text inks; each row scales to its own larger value. */
+.cp__bars {
+  --bar-0: var(--ink);
+  --bar-1: #c4c4c4;
+}
+
+:root[data-theme='dark'] .cp__bars {
+  --bar-1: #4a4a4a;
+}
+
+.cp__bars .frame {
+  display: grid;
+  gap: 24px;
+  padding: 28px 40px 32px;
+  font-variant-numeric: tabular-nums;
+}
+
+.br__legend {
+  display: flex;
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.br__legend li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.br__key {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+}
+
+.br__row {
+  display: grid;
+  gap: 6px;
+}
+
+.br__name {
+  margin-bottom: 2px;
+}
+
+.br__line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 16px;
+}
+
+.br__fill {
+  flex: none;
+  width: calc(var(--v) * (100% - 56px));
+  height: 8px;
+  border-radius: 0 4px 4px 0;
+}
+
+.is-0.br__fill, .is-0.br__key { background: var(--bar-0); }
+.is-1.br__fill, .is-1.br__key { background: var(--bar-1); }
+
+.br__line .sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 960px) {
+  .cp__bars .frame {
     padding: 20px 16px 24px;
   }
 }

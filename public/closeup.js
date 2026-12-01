@@ -30,8 +30,9 @@ const WORK = PROJECTS.length;
 const ALL = STOPS.length; // Play counts too: 01–06
 const GAP = 1; // the column's spacing, × viewport height: it moves with the scroll, one stop per screen
 const pad = (n) => String(n).padStart(2, '0');
-// Every mention of Bolt links to Bolt.
-const bolt = (t) => t.replace(/\bBolt\b/g, '<a class="bolt" href="https://bolt.eu" target="_blank" rel="noopener">Bolt</a>');
+// Every mention of Bolt links to Bolt, except "the Bolt app": that's the
+// product, left plain.
+const bolt = (t) => t.replace(/\bBolt\b(?! app)/g, '<a class="bolt" href="https://bolt.eu" target="_blank" rel="noopener">Bolt</a>');
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -444,6 +445,18 @@ function statsHTML({ items, caption }) {
     `<div class="st__cell"><span class="st__big">${fig}</span><span class="g">${label}</span></div>`).join('')}</div>${caption ? `<figcaption>${caption}</figcaption>` : ''}</figure>`;
 }
 
+// Paired bars, one row per measure: [name, [value, label], [value, label]].
+// Each row scales to its own larger value, so bars compare within a row.
+function barsHTML({ series, rows, caption }) {
+  const legend = series.map((s, k) => `<li><i class="br__key is-${k}"></i>${s}</li>`).join('');
+  const body = rows.map(([name, ...vals]) => {
+    const max = Math.max(...vals.map(([v]) => v));
+    return `<div class="br__row"><span class="br__name">${name}</span>${vals.map(([v, label], k) =>
+      `<span class="br__line" title="${series[k]}: ${label}"><i class="br__fill is-${k}" style="--v:${(v / max).toFixed(3)}"></i><span class="br__val${k ? ' g' : ''}">${label}</span><span class="sr">${series[k]}</span></span>`).join('')}</div>`;
+  }).join('');
+  return `<figure class="cp__media cp__bars"><div class="frame"><ul class="br__legend g">${legend}</ul>${body}</div>${caption ? `<figcaption>${caption}</figcaption>` : ''}</figure>`;
+}
+
 function caseHTML(p, i) {
   // Next: the following project with a page, in PROJECTS order, wrapping
   // round to the first; none when this is the only page.
@@ -461,7 +474,7 @@ function caseHTML(p, i) {
     </figure>`;
     // Labelled phones on the figure grey, as equals (no before and after):
     // states side by side, or one on its own.
-    if (s.phones) return `<figure class="cp__media cp__compare is-single is-set${s.phones.items.length === 1 ? ' is-one' : ''}">
+    if (s.phones) return `<figure${s.phones.id ? ` id="${s.phones.id}"` : ''} class="cp__media cp__compare is-single is-set${s.phones.items.length === 1 ? ' is-one' : ''}">
       <div class="frame">${s.phones.items.map(([label, src]) => typeof src === 'string'
         // a framed phone image, with its -dark twin
         ? `<div class="cmp"><span class="g">${label}</span><img src="${src}" alt="${label}" loading="lazy"><img class="cmp--dark" src="${src.replace(/\.webp$/, '-dark.webp')}" alt="${label}" loading="lazy"></div>`
@@ -470,6 +483,24 @@ function caseHTML(p, i) {
       <figcaption>${s.phones.caption}</figcaption>
     </figure>`;
     if (s.stats) return statsHTML(s.stats);
+    if (s.bars) return barsHTML(s.bars);
+    // A framed phone with notes either side, each a hairline from a dot on
+    // the screen out to its words. Points are in the screen's 375-wide
+    // points; side 'l' or 'r', and up: true sets the words above the line.
+    // drop (points) bends the line: down from the dot, round a corner, then
+    // out, so two notes on one row don't run side by side.
+    if (s.annotated) {
+      const { label, src, h = 812, notes, caption } = s.annotated;
+      // screen at (66, 54), 1329×2891 of the 1462×3000 frame
+      const fx = (x) => (66 + (x / 375) * 1329) / 1462, fy = (y) => (54 + (y / h) * 2891) / 3000;
+      const dots = notes.map(([x, y, t, side, up, drop], n) =>
+        `<span class="an__note is-${side}${up ? ' is-up' : ''}${drop ? ' is-drop' : ''}" data-n="${n + 1}" style="--x:${fx(x).toFixed(4)};--y:${fy(y).toFixed(4)}${drop ? `;--dy:${((drop / h) * 2891 / 3000).toFixed(4)}` : ''}"><span>${t}</span></span>`).join('');
+      return `<figure class="cp__media cp__an is-single">
+        <div class="frame"><div class="an__phone"><img src="${src}" alt="${label}" loading="lazy"><img class="an--dark" src="${src.replace(/\.webp$/, '-dark.webp')}" alt="${label}" loading="lazy">${dots}</div>
+        <ol class="an__legend">${notes.map(([, , t]) => `<li>${t}</li>`).join('')}</ol></div>
+        <figcaption>${caption}</figcaption>
+      </figure>`;
+    }
     // A row of screenshots at one height, as wide as the other media: each
     // takes width in proportion to its shape.
     if (s.row) return `<figure class="cp__media cp__row-media">${s.row.map((m) =>
@@ -511,16 +542,21 @@ function caseHTML(p, i) {
       <ol class="video__chapters">${chapters(s.player.chapters)}</ol>
     </figure>`;
     // A section can carry paragraphs, a numbered list, or a lead line and a list.
-    const text = (s.text ?? []).map((t) => `<p>${bolt(t)}</p>`).join('')
-      + (s.list ? `<ol${s.text ? ' class="after-lead"' : ''}>${s.list.map((li) => `<li>${bolt(li)}</li>`).join('')}</ol>` : '');
+    // [words](#figure-id) in the copy jumps to that figure on the page; the
+    // href stays the page's own hash, so nothing reroutes.
+    const ink = (t) => bolt(t).replace(/\[([^\]]+)\]\(#([\w-]+)\)/g, `<a class="bolt cp__jump" href="#work/${p.slug}" data-jump="$2">$1</a>`);
+    const text = (s.text ?? []).map((t) => `<p>${ink(t)}</p>`).join('')
+      + (s.list ? `<ol${s.text ? ' class="after-lead"' : ''}>${s.list.map((li) => `<li><span>${ink(li)}</span></li>`).join('')}</ol>` : '');
     // No label: more of the section above (after a media block), not a new one.
-    if (!s.label) return `<section class="cp__row is-cont"><div class="cp__text">${text}</div></section>`;
-    return `<section class="cp__row" id="s-${s.label.toLowerCase()}"><h2 class="cp__label">${s.label}</h2><div class="cp__text">${text}</div></section>`;
+    // sub: a point inside a section, set as a quiet sub-heading over its words.
+    const sub = s.sub ? `<h3 class="cp__sub">${s.sub}</h3>` : '';
+    if (!s.label) return `<section class="cp__row is-cont"><div class="cp__text">${sub}${text}</div></section>`;
+    return `<section class="cp__row" id="s-${s.label.toLowerCase().replace(/\s+/g, '-')}"><h2 class="cp__label">${s.label}</h2><div class="cp__text">${sub}${text}</div></section>`;
   }).join('');
   // The index only earns its place with two sections or more.
   const labelled = p.sections.filter((s) => s.label);
   const index = labelled.length < 2 ? '' : labelled.map((s, n) =>
-    `<li class="roll" style="--i:${6 + n}"><span><button type="button" data-to="s-${s.label.toLowerCase()}">${s.label}</button></span></li>`).join('');
+    `<li class="roll" style="--i:${6 + n}"><span><button type="button" data-to="s-${s.label.toLowerCase().replace(/\s+/g, '-')}">${s.label}</button></span></li>`).join('');
   return `
     <div class="cp"${p.color ? ` style="--project:${p.color}"` : ''}>
       <aside class="cp__side">
@@ -694,6 +730,13 @@ function openCase(slug) {
   indexButtons.forEach((b) => b.addEventListener('click', () => {
     const el = $(`#${b.dataset.to}`, casePane);
     casePane.scrollTo({ top: casePane.scrollTop + el.getBoundingClientRect().top - (innerHeight * 0.4 - 40), behavior: REDUCE ? 'instant' : 'smooth' });
+  }));
+  // A jump in the copy scrolls its figure into view, near the top.
+  $$('[data-jump]', casePane).forEach((a) => a.addEventListener('click', (e) => {
+    const el = $(`#${a.dataset.jump}`, casePane);
+    if (!el) return;
+    e.preventDefault();
+    casePane.scrollTo({ top: casePane.scrollTop + el.getBoundingClientRect().top - innerHeight * 0.12, behavior: REDUCE ? 'instant' : 'smooth' });
   }));
   void casePane.offsetWidth;
   show('case');

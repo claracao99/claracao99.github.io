@@ -1,6 +1,6 @@
 // The projects, from the portfolio's write-ups (portfolio/src/content/work).
 // Order is by strength: the one with the clearest result first. Airport
-// pickup is second though its page is still to come; Address confirmation
+// pickup is second, still in development; Address confirmation
 // (a significant drop in cancellations) comes before Search bar (no harm).
 // Airport drop-off waits for its write-up. The video plays on a Studio Display.
 // A project has a page when its `sections` has anything in it; with none it
@@ -88,7 +88,73 @@ export const PROJECTS = [
     clip: 'assets/closeup/airport-pickup',
     facts: [['Role', 'Lead designer'], ['Company', 'Bolt'], ['When', 'Aug 2026']],
     figure: null,
-    sections: [],
+    sections: [
+      // Research: "Airport Arrivals: From Planning to Pickup" (Jaime Aguilar,
+      // Nov 2026), 75 participants at six airports. Order data: Databricks
+      // core_models fact_rides_order (3–30 Nov 2026, non-scheduled) and
+      // fact_rides_order_try_state 'driver_arrived_to_client' (27 Nov,
+      // checked against 24 Nov).
+      { label: 'Problem', text: [
+        'At the airport, riders struggled to find their driver. In research across six airports, 6 in 10 drivers said it was hard to find their rider, usually because the rider wasn’t at the pickup point.',
+        'Analytics agreed: at airports, drivers waited twice as long for their rider as anywhere else, and twice as many riders never showed up. Riders had a poor pickup, and drivers lost time waiting that they could have spent earning on other rides.',
+      ] },
+      { bars: { series: ['Airport', 'Elsewhere'], rows: [
+        ['Driver’s wait for the rider', [61, '61 s'], [33, '33 s']],
+        ['Waits over 5 minutes', [9.5, '9.5%'], [4.2, '4.2%']],
+        ['Rider no-shows', [3.0, '3.0%'], [1.6, '1.6%']],
+      ], caption: 'Driver wait time is longer at airports than elsewhere' } },
+      // Her Uber screenshots, Figma Home file 39925:58283 / 39925:58284. The
+      // Stansted one had a home address in Recents (now Liverpool Street
+      // Station) and a media Live Activity in the island (painted out).
+      { label: 'Benchmarking', text: [
+        'Uber already guided riders to the pickup point from its Home screen, in two versions: walking steps with photos at Athens, and a map at London Stansted. I looked at where each fell short and how we could do better.',
+      ] },
+      { annotated: { label: 'Uber, Athens', src: M + 'airport-pickup-uber-ath.webp', notes: [
+        [147, 213, '“ATH” meant little to riders. The city’s name would have been clearer.', 'l', true],
+        [18, 257, '“Exit 4” didn’t say it was the name of the pickup point.', 'l'],
+        [353, 197, 'The live icon looked like a Wi-Fi signal.', 'r', true],
+        [272, 212, 'The walking time sat apart from the directions, so it was hard to tell they were connected.', 'r', false, 39],
+      ], caption: 'Uber’s Home at Athens International Airport' } },
+      { annotated: { label: 'Uber, London Stansted', src: M + 'airport-pickup-uber-stn.webp', h: 815, notes: [
+        [16, 355, '“STN” and “Orange Zone, Short Stay Car Park” were confusing if you’d just landed at a foreign airport for the first time.', 'l'],
+        [160, 450, 'Indoor GPS was too limited to show an accurate walking path.', 'r'],
+      ], caption: 'Uber’s Home at London Stansted Airport' } },
+      // Usability test report (Dolores Mäekivi, 16 Oct 2026): 41 riders in
+      // Germany and South Africa, each saw both designs; Slack
+      // #feature-home-airport-pickup-directions.
+      { label: 'Design', text: [
+        'Which would work better, a map-led or a photo-led design? With the UX research team, we tested both versions with 41 riders in a usability lab.',
+      ] },
+      // Home screens from the playground (airport-pickup-london and
+      // airport-pickup-london-photo-first), framed in device.webp at (66, 54).
+      { phones: { items: [['Map-led', M + 'airport-pickup-map-first.webp'], ['Photo-led', M + 'airport-pickup-photo-first.webp']], caption: 'Map-led vs photo-led entry point for airport pickup directions we tested' } },
+      { text: [
+        'Riders could hardly tell the difference, and preference was split: 17 preferred map-led, 14 photo-led.',
+        'The [wayfinding design](#f-wayfinding) worked: 92% of riders could say where to walk, 81% [switched their pickup to another terminal](#f-change-pickup), and 25 of 31 said it was better than the Bolt app today.',
+        'One thing needed fixing. Three riders thought they had already booked: “Pickup: Terminal 2” with a green dot and “5 min walk” read like a driver five minutes away.',
+        'We went with the map-led design, since riders could see both the map and the photos in the carousel. To stop it reading like a booked ride, I removed the green pulsing dot and moved the 5 min walking time into a tooltip on the map.',
+      ] },
+      // Clips filmed from the map-led London prototype in the playground
+      // (headless Chrome screencast, 30fps, 660×1434).
+      { phones: { id: 'f-wayfinding', items: [['', { clip: M + 'airport-pickup-wayfinding' }]], caption: 'The directions sheet in the wayfinding flow' } },
+      { phones: { id: 'f-change-pickup', items: [['', { clip: M + 'airport-pickup-change-pickup' }]], caption: 'Switching the pickup from Terminal 2 to Terminal 3' } },
+      { label: 'Exploration', sub: 'Making airport pickup directions more prominent', text: [
+        'In the usability test, only 63% of riders noticed the directions before heading for the search bar. Riders have a strong habit of going straight to search when they open Home, so they’re likely to miss anything we show below it.',
+        'One way to make the directions harder to miss is to move them above the search bar.',
+      ] },
+      // "Pickup first" from the Figma Exploration board (46197:11992, REST
+      // export); the Airport top slot from boltable/home-refresh.
+      { phones: { items: [['Pickup first', M + 'airport-pickup-pickup-first.webp'], ['Map as the top slot', M + 'airport-pickup-top-slot.webp']], caption: 'Two options that put airport pickup above the search bar' } },
+      // Research ask from "Airport Arrivals: From Planning to Pickup"; designs
+      // from the Figma Exploration board (46201:12302, 46201:12470).
+      { sub: 'Seeing the map and photos together', text: [
+        'Riders at the airport also asked for a way to see the map and the photos at the same time, without one blocking the other. Checkpoints on the walking route open each step’s photo, so the map stays in view.',
+      ] },
+      { phones: { items: [['Checkpoints on the path', M + 'airport-pickup-checkpoints.webp'], ['Tap a checkpoint', M + 'airport-pickup-checkpoint-photo.webp']], caption: 'Checkpoints on the walking route, each with its photo' } },
+      { label: 'Development', text: [
+        'In development as of December 2026.',
+      ] },
+    ],
   },
   {
     // Screens from the Pre-order Figma file, copied into "Portfolio – London"
