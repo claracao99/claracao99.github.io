@@ -438,10 +438,10 @@ function media(m) {
 // fills the rest. Large: the name and Next.
 const chapters = (list) => list.map(([t, name]) => `<li><button type="button" data-t="${t}"><span>${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}</span>${name}</button></li>`).join('');
 
-// A/B results set big: [figure, label, p-value], the p in small print.
+// A/B results set big: [figure, label].
 function statsHTML({ items, caption }) {
-  return `<figure class="cp__media cp__stats"><div class="frame">${items.map(([fig, label, p]) =>
-    `<div class="st__cell"><span class="st__big">${fig}</span><span class="g">${label}</span><small class="g st__p">${p}</small></div>`).join('')}</div>${caption ? `<figcaption>${caption}</figcaption>` : ''}</figure>`;
+  return `<figure class="cp__media cp__stats"><div class="frame">${items.map(([fig, label]) =>
+    `<div class="st__cell"><span class="st__big">${fig}</span><span class="g">${label}</span></div>`).join('')}</div>${caption ? `<figcaption>${caption}</figcaption>` : ''}</figure>`;
 }
 
 function caseHTML(p, i) {

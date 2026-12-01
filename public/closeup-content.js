@@ -128,7 +128,7 @@ export const PROJECTS = [
       { label: 'Results', text: [
         'The second test came back positive. Cancelled orders fell 0.3% and rider no-shows fell 0.6%, both significant. The biggest drop was in riders cancelling just after a driver was matched (0.7%), and more orders finished (up 0.08%). The redesign rolled out to all riders in September 2026.',
       ] },
-      { stats: { items: [['−0.3%', 'Cancelled orders', 'p < 0.001'], ['−0.6%', 'Rider no-shows', 'p = 0.03'], ['−0.7%', 'Cancelled once matched', 'p < 0.001'], ['+0.08%', 'Finished orders', 'p = 0.01']] } },
+      { stats: { items: [['−0.3%', 'Cancelled orders'], ['−0.6%', 'Rider no-shows'], ['−0.7%', 'Cancelled once matched'], ['+0.08%', 'Finished orders']] } },
       { label: 'Learnings', text: [
         'When the A/B test result didn’t come back as expected, we dug deep into the data to understand why, instead of immediately changing direction. This let us eventually land on a better screen for the rider and the driver. Many of the successful experiments we ran came about through rounds of iteration and retesting.',
       ] },

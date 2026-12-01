@@ -2234,7 +2234,7 @@ body[data-nav-hidden] .bar {
 }
 
 /* A/B results on the figure grey (statsHTML): the figures at the one large
-   size, a grey label, the p-value in small print under it. */
+   size, a grey label under each. */
 .cp__stats .frame {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
@@ -2253,12 +2253,6 @@ body[data-nav-hidden] .bar {
   font-size: var(--t-big);
   line-height: 1;
   letter-spacing: -0.02em;
-}
-
-.st__p {
-  margin-top: -4px;
-  font-size: 11px;
-  letter-spacing: 0.02em;
 }
 
 @media (max-width: 960px) {
