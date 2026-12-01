@@ -100,37 +100,37 @@ export const PROJECTS = [
     still: true,
     title: 'Address confirmation',
     tagline: 'Saying what the screen is for',
-    summary: 'A screen that says what it’s for. Riders now get an instruction and an editable address before they book, and fewer orders get cancelled.',
+    summary: 'A growth experiment that cut rider cancellations by 0.3% and no-shows by 0.6%.',
     role: 'Lead designer, Bolt, 2026',
     clip: 'assets/closeup/address-confirmation',
     facts: [['Role', 'Lead designer'], ['Company', 'Bolt'], ['When', 'May – Sep 2026']],
-    figure: null, // significant, but the scorecard's percentages aren't public here
+    figure: null, // the scorecard numbers sit under Results (a stats block)
     sections: [
       { label: 'Problem', text: [
-        'The address confirmation screen didn’t present a descriptive task to the user. It was unclear that the user could drag the map to adjust their pickup location. When the value of a screen is unclear, it risks being a redundant step in the ordering flow. We wanted to test whether improving this screen would meaningfully move the metrics.',
+        'The address confirmation screen didn’t present a descriptive task to the user. It was unclear that the user could drag the map to adjust their pickup location. We wanted to test whether making the screen’s task clearer would meaningfully move the metrics.',
       ] },
       { compare: { before: M + 'address-confirmation-before.webp', after: M + 'address-confirmation-after.webp', caption: 'Confirming a pickup address, before and after' } },
       { label: 'Design', text: [
         'I swapped the address title for the main CTA, “Confirm pickup spot”, and added “Drag map or edit address to set pickup” underneath as a hint to the drag interaction. The address moved into a field of its own.',
-        'Pickups in a restricted area and in a custom pickup area with fixed pickup points are considered separately, with different UI.',
       ] },
-      { phones: { items: [['Restricted area', M + 'address-confirmation-zone.webp'], ['Custom pickup area', M + 'address-confirmation-custom.webp']], caption: 'A no-waiting zone on Euston Road, and the pickup points at Heathrow' } },
+      { phones: { items: [['Restricted area', M + 'address-confirmation-zone.webp'], ['Custom pickup area', M + 'address-confirmation-custom.webp']], caption: 'Pickups in a restricted area and pickups in a custom pickup area' } },
       { label: 'Testing', text: [
-        'The first A/B test showed something we didn’t expect: more rider cancellations. 5% more riders moved the pin (as expected), and their cancellations held flat. Searching for a new address from this screen more than doubled (also as expected), from 2.9% of riders to 6.6%. However, the riders who searched cancelled more: 12.0% against 10.3%. This suggests that riders adjusting their pickup with the search bar were leading to more cancellations.',
-        'This result went against our hypothesis: that by making the job to be done clearer on this screen, we’d help riders refine their pickup locations. So what was wrong with the address search?',
+        'The first A/B test showed something we didn’t expect: more cancelled orders. On a closer look, we found 5% more riders moved the pin (as expected), and their cancellations held flat. Similarly, searching for a new address from this screen more than doubled (also as expected), from 2.9% of riders to 6.6%; however, those riders cancelled more: 12.0% against 10.3%.',
+        'So what was wrong with the address search?',
       ] },
       { label: 'Iteration', text: [
-        'In a deep dive into the address search, I found that our text search suggests the same address in different cities: an address 11 miles from my current location came third in the list. On the other hand, Uber’s text search shows addresses near your current location. This means that riders who used text search were suggested similar addresses far away from their current location, leading to more incorrect address selections. To summarise, the redesign uncovered an unrelated, suboptimal address search algorithm that was adding noise to our experiment.',
+        'I started testing out different addresses myself. What I found was interesting: text search prioritised similar addresses in different cities. An address 11 miles from my current location came third in the list. On the other hand, Uber’s text search showed addresses near my current location. This meant that riders who used text search were suggested similar addresses far away from their current location, leading to more incorrect address selections. So an unrelated, suboptimal address search algorithm was adding noise to our experiment.',
       ] },
-      { phones: { items: [['Bolt', { clip: M + 'address-confirmation-bolt-search' }], ['Uber', { clip: M + 'address-confirmation-uber-search', still: true }]], caption: 'Searching “Karl-Liebknecht-Straße 29” in Berlin: Bolt suggests the same street 11.8 miles away, Uber stays nearby' } },
+      { phones: { items: [['Bolt', { clip: M + 'address-confirmation-bolt-search' }], ['Uber', { clip: M + 'address-confirmation-uber-search', still: true }]], caption: 'Searching “Karl-Liebknecht-Straße 29” in Berlin: Bolt suggested the same street 11.8 miles away, Uber stayed nearby' } },
       { text: [
-        'We released a fix that suggests places within 10 km of the original pickup point, to avoid places with a similar name in another city, and relaunched the A/B test.',
+        'We released a fix that suggested places within 10 km of the original pickup point, to avoid places with a similar name in another city, and relaunched the A/B test.',
       ] },
       { label: 'Results', text: [
-        'The second test came back positive: significantly fewer cancelled orders, and fewer drivers reporting that the rider didn’t show. The redesign rolled out to all riders in September 2026.',
+        'The second test came back positive. Cancelled orders fell 0.3% and rider no-shows fell 0.6%, both significant. The biggest drop was in riders cancelling just after a driver was matched (0.7%), and more orders finished (up 0.08%). The redesign rolled out to all riders in September 2026.',
       ] },
+      { stats: { items: [['−0.3%', 'Cancelled orders', 'p < 0.001'], ['−0.6%', 'Rider no-shows', 'p = 0.03'], ['−0.7%', 'Cancelled once matched', 'p < 0.001'], ['+0.08%', 'Finished orders', 'p = 0.01']] } },
       { label: 'Learnings', text: [
-        'When the A/B test result didn’t come back as expected, we dug deep into the data to understand why, instead of immediately changing direction. This let us eventually land on a better screen for the rider and the driver. The experience taught me to fully understand the data, rather than trusting what it may suggest on the surface. Many of the successful experiments we ran came about through rounds of iteration and retesting.',
+        'When the A/B test result didn’t come back as expected, we dug deep into the data to understand why, instead of immediately changing direction. This let us eventually land on a better screen for the rider and the driver. Many of the successful experiments we ran came about through rounds of iteration and retesting.',
       ] },
     ],
   },

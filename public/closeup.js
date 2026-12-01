@@ -438,6 +438,12 @@ function media(m) {
 // fills the rest. Large: the name and Next.
 const chapters = (list) => list.map(([t, name]) => `<li><button type="button" data-t="${t}"><span>${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}</span>${name}</button></li>`).join('');
 
+// A/B results set big: [figure, label, p-value], the p in small print.
+function statsHTML({ items, caption }) {
+  return `<figure class="cp__media cp__stats"><div class="frame">${items.map(([fig, label, p]) =>
+    `<div class="st__cell"><span class="st__big">${fig}</span><span class="g">${label}</span><small class="g st__p">${p}</small></div>`).join('')}</div>${caption ? `<figcaption>${caption}</figcaption>` : ''}</figure>`;
+}
+
 function caseHTML(p, i) {
   // Next: the following project with a page, in PROJECTS order, wrapping
   // round to the first; none when this is the only page.
@@ -463,6 +469,7 @@ function caseHTML(p, i) {
         : `<div class="cmp"><span class="g">${label}</span><span class="phone set__phone" role="img" aria-label="${label}">${phoneHTML(src.clip, { autoplay: !src.still, still: !!src.still })}</span></div>`).join('')}</div>
       <figcaption>${s.phones.caption}</figcaption>
     </figure>`;
+    if (s.stats) return statsHTML(s.stats);
     // A row of screenshots at one height, as wide as the other media: each
     // takes width in proportion to its shape.
     if (s.row) return `<figure class="cp__media cp__row-media">${s.row.map((m) =>

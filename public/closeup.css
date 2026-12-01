@@ -2232,3 +2232,37 @@ body[data-nav-hidden] .bar {
   animation-duration: 280ms;
   animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
 }
+
+/* A/B results on the figure grey (statsHTML): the figures at the one large
+   size, a grey label, the p-value in small print under it. */
+.cp__stats .frame {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 32px;
+  padding: 28px 40px 32px;
+  font-variant-numeric: tabular-nums;
+}
+
+.st__cell {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+
+.st__big {
+  font-size: var(--t-big);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.st__p {
+  margin-top: -4px;
+  font-size: 11px;
+  letter-spacing: 0.02em;
+}
+
+@media (max-width: 960px) {
+  .cp__stats .frame {
+    padding: 20px 16px 24px;
+  }
+}
