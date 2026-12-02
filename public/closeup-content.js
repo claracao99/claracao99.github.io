@@ -184,7 +184,7 @@ export const PROJECTS = [
         'So what was wrong with the address search?',
       ] },
       { label: 'Iteration', text: [
-        'I started testing out different addresses myself. What I found was interesting: text search prioritised similar addresses in different cities. An address 11 miles from my current location came third in the list. On the other hand, Uber’s text search showed addresses near my current location. This meant that riders who used text search were suggested similar addresses far away from their current location, leading to more incorrect address selections. So an unrelated, suboptimal address search algorithm was adding noise to our experiment.',
+        'I dug deeper into searching different addresses myself. What I found was interesting: text search prioritised similar addresses in different cities. An address 11 miles from my current location came third in the list. On the other hand, Uber’s text search showed addresses near my current location. This meant that riders who used text search were suggested similar addresses far away from their current location, leading to more incorrect address selections. So an unrelated, suboptimal address search algorithm was adding noise to our experiment.',
       ] },
       { phones: { items: [['Bolt', { clip: M + 'address-confirmation-bolt-search' }], ['Uber', { clip: M + 'address-confirmation-uber-search', still: true }]], caption: 'Searching “Karl-Liebknecht-Straße 29” in Berlin: Bolt suggested the same street 11.8 miles away, Uber stayed nearby' } },
       { text: [
@@ -211,15 +211,13 @@ export const PROJECTS = [
     facts: [['Role', 'Lead designer'], ['Company', 'Bolt'], ['When', 'Jul – Sep 2026']],
     figure: null, // a no-harm test: no headline number to make big
     sections: [
-      { label: 'Approach', text: [
-        'Pickup and destination sat in two separate fields, so nothing showed they made one trip, or which way it went.',
-        'I joined them into one connected field: pickup, stops and destination on a single route.',
-        'I reused the route styling from the order flow rather than inventing new icons, so a route now reads the same from search to receipt.',
+      { label: 'Design', text: [
+        'Pickup and dropoff addresses were visually separated into two boxes, while they should represent two ends of one trip. I joined them into one connected field and reused the same iconography we have for pickup and dropoff points and the route on the map.',
       ] },
       { compare: { before: M + 'search-bar-search-before.webp', after: M + 'search-bar-search-after.webp', caption: 'The search screen, before and after' } },
       { compare: { before: M + 'search-bar-route-before.webp', after: M + 'search-bar-route-after.webp', caption: 'The route in an active order, before and after' } },
       { label: 'Results', text: [
-        'A no-harm A/B test kept orders and GMV neutral, with every trend positive. Session-to-finish rose 0.14%, though it isn’t counted, since riders joined the test before reaching search. The new search bar has been live for all riders since October 2026.',
+        'A no-harm A/B test kept orders and GMV neutral, with every trend positive. Session-to-finish rose 0.14% (not significant). The new search bar has been live for all riders since October 2026.',
       ] },
     ],
   },
@@ -229,18 +227,23 @@ export const PROJECTS = [
     ground: 'sand',
     title: 'Route animation',
     tagline: 'The trip in motion',
-    summary: 'Motion with a job. A shine sweeps along the route, showing riders which way their trip goes before they book.',
+    summary: 'A bit of delight during order, a moving route line in the direction of travel.',
     role: 'Lead designer, Bolt, 2026',
     clip: 'assets/closeup/route-animation',
     facts: [['Role', 'Lead designer'], ['Company', 'Bolt'], ['When', 'Jun 2026']],
     figure: ['+0.09%', 'order-to-finish, a significant lift'],
     sections: [
-      { label: 'Overview', text: [
+      { label: 'Design', text: [
         'We added a subtle animation to Bolt’s route line to make the direction of travel clearer on the order screen.',
         'A highlight moves along the route from pickup to destination. This provides a directional cue, helping riders interpret the route and verify their ride details before booking. The motion is deliberately restrained. It adds a sense of activity while keeping attention on the primary tasks: selecting a ride category and placing an order. The animation is optimised to preserve battery - it disables in low battery mode, and stops after an extended time on the screen.',
         'The goal was to use motion as functional feedback and add delight to ride hailing experience with minimal overhead.',
       ] },
       { duo: { clips: [[M + 'route-animation-light', 'Light'], [M + 'route-animation-dark', 'Dark']], caption: 'Route animation in light and dark mode' } },
+      // Scorecard: iOS A/B test 44018, 21 Aug – 4 Sep 2026, posted by Dias in
+      // #feature-category-map-route-animation (C0BH89ECV26) on 3 Sep.
+      { label: 'Results', text: [
+        'A two-week A/B test showed a small but significant lift: order-to-finish rose 0.09%. Rider cancellations fell 0.22% and search-to-finish rose 0.10%, though neither was significant.',
+      ] },
     ],
   },
   {
