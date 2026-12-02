@@ -83,7 +83,7 @@ export const PROJECTS = [
     still: true,
     title: 'Airport pickup',
     tagline: 'From arrivals to the car',
-    summary: 'Finding your driver at the airport, from arrivals to the pickup point.',
+    summary: 'Guiding riders to find their driver at airports, supported by user research in 6 international airports.',
     role: 'Lead designer, Bolt, 2026',
     clip: 'assets/closeup/airport-pickup',
     facts: [['Role', 'Lead designer'], ['Company', 'Bolt'], ['When', 'Aug 2026']],
@@ -107,7 +107,7 @@ export const PROJECTS = [
       // Stansted one had a home address in Recents (now Liverpool Street
       // Station) and a media Live Activity in the island (painted out).
       { label: 'Benchmarking', text: [
-        'Uber already guided riders to the pickup point from its Home screen, in two versions: walking steps with photos at Athens, and a map at London Stansted. I looked at where each fell short and how we could do better.',
+        'Uber already guided riders to the pickup point from its Home screen, in two versions: walking steps with photos, and a map. I looked at where each fell short and how we could do better.',
       ] },
       { annotated: { label: 'Uber, Athens', src: M + 'airport-pickup-uber-ath.webp', notes: [
         [147, 213, '“ATH” meant little to riders. The city’s name would have been clearer.', 'l', true],
@@ -129,10 +129,9 @@ export const PROJECTS = [
       // airport-pickup-london-photo-first), framed in device.webp at (66, 54).
       { phones: { items: [['Map-led', M + 'airport-pickup-map-first.webp'], ['Photo-led', M + 'airport-pickup-photo-first.webp']], caption: 'Map-led vs photo-led entry point for airport pickup directions we tested' } },
       { text: [
-        'Riders could hardly tell the difference, and preference was split: 17 preferred map-led, 14 photo-led.',
+        'Riders could hardly tell the difference, and preference was split: 17 preferred map-led, 14 photo-led. We went with the map-led design, since riders could see both the map and the photos in the carousel.',
         'The [wayfinding design](#f-wayfinding) worked: 92% of riders could say where to walk, 81% [switched their pickup to another terminal](#f-change-pickup), and 25 of 31 said it was better than the Bolt app today.',
-        'One thing needed fixing. Three riders thought they had already booked: “Pickup: Terminal 2” with a green dot and “5 min walk” read like a driver five minutes away.',
-        'We went with the map-led design, since riders could see both the map and the photos in the carousel. To stop it reading like a booked ride, I removed the green pulsing dot and moved the 5 min walking time into a tooltip on the map.',
+        'One thing needed fixing. Three riders thought they had already booked when they saw the airport pickup direction on Home – “Pickup: Terminal 2” with a green dot and “5 min walk” read like a driver five minutes away. To stop it reading like a booked ride, I removed the green pulsing dot and moved the 5 min walking time into a tooltip on the map.',
       ] },
       // Clips filmed from the map-led London prototype in the playground
       // (headless Chrome screencast, 30fps, 660×1434).
@@ -148,7 +147,7 @@ export const PROJECTS = [
       // Research ask from "Airport Arrivals: From Planning to Pickup"; designs
       // from the Figma Exploration board (46201:12302, 46201:12470).
       { sub: 'Seeing the map and photos together', text: [
-        'Riders at the airport also asked for a way to see the map and the photos at the same time, without one blocking the other. Checkpoints on the walking route open each step’s photo, so the map stays in view.',
+        'Riders at the airport also asked for a way to see the map and the photos at the same time, without one blocking the other. I explored using checkpoints on the walking route to open each step’s photo, so the map stays in view.',
       ] },
       { phones: { items: [['Checkpoints on the path', M + 'airport-pickup-checkpoints.webp'], ['Tap a checkpoint', M + 'airport-pickup-checkpoint-photo.webp']], caption: 'Checkpoints on the walking route, each with its photo' } },
       { label: 'Development', text: [
