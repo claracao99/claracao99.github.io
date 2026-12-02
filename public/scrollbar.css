@@ -1,0 +1,96 @@
+/* ── The scroll bar (scrollbar.js): a hairline track in --line down the
+   right edge, the segment grey at rest, ink while scrolling, hovered or
+   held. Phones and touch keep the browser's own. ── */
+
+.sbar {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html,
+  .case,
+  .about {
+    scrollbar-width: none;
+  }
+
+  html::-webkit-scrollbar,
+  .case::-webkit-scrollbar,
+  .about::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Held: snap waits, so the work settles on the nearest stop on release. */
+  html.sbar-held {
+    scroll-snap-type: none;
+  }
+
+  html.sbar-held,
+  html.sbar-held * {
+    cursor: default !important;
+    user-select: none;
+  }
+
+  .sbar {
+    --w: 2px;
+    display: block;
+    position: fixed;
+    z-index: 6;
+    transition: opacity 300ms var(--ease);
+  }
+
+  .sbar.is-off {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* The hairline track; the segment rides on it. */
+  .sbar__track {
+    position: absolute;
+    background: var(--line);
+    transition: background-color 400ms var(--ease);
+  }
+
+  .sbar__thumb {
+    position: absolute;
+    border-radius: 2px;
+    background: var(--grey);
+    transition:
+      background-color 300ms var(--ease),
+      width 200ms var(--ease),
+      height 200ms var(--ease),
+      top 200ms var(--ease),
+      left 200ms var(--ease);
+  }
+
+  .sbar.is-moving .sbar__thumb,
+  .sbar:hover .sbar__thumb,
+  .sbar.is-held .sbar__thumb {
+    background: var(--ink);
+  }
+
+  .sbar:hover,
+  .sbar.is-held {
+    --w: 4px;
+  }
+
+  /* Down the right edge, clear of the window corners. */
+  .sbar {
+    top: 12px;
+    bottom: 12px;
+    right: 0;
+    width: 14px;
+  }
+
+  .sbar__track {
+    top: 0;
+    bottom: 0;
+    right: 6px;
+    width: 1px;
+  }
+
+  .sbar__thumb {
+    top: 0;
+    left: calc(0.5px - var(--w) / 2);
+    width: var(--w);
+  }
+}
