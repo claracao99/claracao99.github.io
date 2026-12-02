@@ -1,6 +1,6 @@
 /* ── The scroll bar (scrollbar.js): a hairline track in --line down the
-   right edge, the segment grey at rest, ink while scrolling, hovered or
-   held. Phones and touch keep the browser's own. ── */
+   right edge, hidden at rest and shown while scrolling, hovered or held
+   (the segment in ink then). Phones and touch keep the browser's own. ── */
 
 .sbar {
   display: none;
@@ -35,7 +35,17 @@
     display: block;
     position: fixed;
     z-index: 6;
-    transition: opacity 300ms var(--ease);
+    opacity: 0;
+    /* Fades out slowly once scrolling stops. */
+    transition: opacity 600ms var(--ease);
+  }
+
+  /* Shown only while scrolling, hovered or held; comes in quickly. */
+  .sbar.is-moving,
+  .sbar:hover,
+  .sbar.is-held {
+    opacity: 1;
+    transition-duration: 150ms;
   }
 
   .sbar.is-off {
